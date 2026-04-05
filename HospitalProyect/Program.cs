@@ -1,13 +1,20 @@
 using HospitalProyect.Data;
+using HospitalProyect.Repositories;
 using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-//Añadidas manualmente
-builder.Services.AddDbContext<ApplicationDbContext>(Options =>
-Options.UseSqlServer(builder.Configuration.GetConnectionString("con"))
+
+// añadidas manualmente
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("defaulDbConnection"))
 );
+
+builder.Services.AddScoped<SpecialtyRepository>();
+builder.Services.AddScoped<StaffCategoryRepository>();
+builder.Services.AddScoped<StaffRepository>();
 
 var app = builder.Build();
 
